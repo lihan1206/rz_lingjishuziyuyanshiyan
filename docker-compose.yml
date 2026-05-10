@@ -1,0 +1,61 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: lingji-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: lingji_lab
+      MYSQL_USER: lingji
+      MYSQL_PASSWORD: lingji123
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+      - --default-time-zone=+08:00
+    volumes:
+      - lingji_mysql_data:/var/lib/mysql
+    ports:
+      - "3307:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    container_name: lingji-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: lingji_lab
+      DB_USERNAME: lingji
+      DB_PASSWORD: lingji123
+      STORAGE_UPLOAD_DIR: /app/uploads
+      APP_BASE_URL: http://localhost:3000
+      TZ: Asia/Shanghai
+    volumes:
+      - lingji_uploads:/app/uploads
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: lingji-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+
+volumes:
+  lingji_mysql_data:
+  lingji_uploads:

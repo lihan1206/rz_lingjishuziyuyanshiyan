@@ -1,0 +1,274 @@
+:root {
+    --bg-1: #f7f9fc;
+    --bg-2: #eef4fb;
+    --bg-3: #e8f0f8;
+    --card-bg: rgba(255, 255, 255, 0.76);
+    --card-border: rgba(148, 163, 184, 0.2);
+    --text-main: #162130;
+    --text-muted: #637085;
+    --accent: #7cb9ff;
+    --accent-strong: #5b9cff;
+    --danger: #ef6b7b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    color: var(--text-main);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    background:
+        radial-gradient(circle at top left, rgba(124, 185, 255, 0.22), transparent 34%),
+        radial-gradient(circle at 80% 0%, rgba(91, 156, 255, 0.16), transparent 28%),
+        linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 48%, var(--bg-3) 100%);
+}
+
+.glass-shell {
+    min-height: 100vh;
+    backdrop-filter: blur(22px);
+}
+
+.glass-card,
+.glass-modal,
+.glass-panel {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    box-shadow: 0 18px 50px rgba(88, 109, 141, 0.12);
+    color: var(--text-main);
+}
+
+.glass-modal {
+    border-radius: 22px;
+}
+
+.app-hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 28px;
+    background:
+        linear-gradient(135deg, rgba(124, 185, 255, 0.2), rgba(174, 214, 255, 0.18)),
+        rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.app-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.08) 50%, transparent 100%);
+    transform: translateX(-100%);
+    animation: shimmer 6s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    35% { transform: translateX(100%); }
+    100% { transform: translateX(100%); }
+}
+
+.brand-mark {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    color: #103254;
+    font-weight: 700;
+    letter-spacing: 1px;
+    background: linear-gradient(135deg, #d9ecff, #bfe0ff);
+    box-shadow: 0 14px 24px rgba(91, 156, 255, 0.18);
+}
+
+.sidebar {
+    position: sticky;
+    top: 20px;
+}
+
+.nav-pills .nav-link {
+    color: var(--text-muted);
+    border-radius: 16px;
+    padding: 0.8rem 1rem;
+    transition: all 0.18s ease;
+}
+
+.nav-pills .nav-link:hover,
+.nav-pills .nav-link.active {
+    color: #103254;
+    background: linear-gradient(135deg, rgba(124, 185, 255, 0.32), rgba(191, 224, 255, 0.4));
+    box-shadow: 0 10px 22px rgba(91, 156, 255, 0.14);
+}
+
+.content-card {
+    border-radius: 24px;
+    border: 1px solid var(--card-border);
+    background: rgba(255, 255, 255, 0.72);
+}
+
+.table {
+    color: var(--text-main);
+}
+
+.table thead th {
+    color: var(--text-muted);
+    border-bottom-color: rgba(148, 163, 184, 0.18) !important;
+}
+
+.table td,
+.table th {
+    border-top-color: rgba(148, 163, 184, 0.12);
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+    --bs-table-accent-bg: rgba(91, 156, 255, 0.04);
+}
+
+.form-control,
+.form-select {
+    background: rgba(255, 255, 255, 0.88);
+    border-color: rgba(148, 163, 184, 0.26);
+    color: var(--text-main);
+}
+
+.form-control:focus,
+.form-select:focus {
+    background: rgba(255, 255, 255, 0.98);
+    border-color: rgba(91, 156, 255, 0.62);
+    box-shadow: 0 0 0 0.2rem rgba(91, 156, 255, 0.14);
+    color: var(--text-main);
+}
+
+.form-control::placeholder,
+.form-select option {
+    color: #8793a7;
+}
+
+.btn {
+    border-radius: 14px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #7cb9ff, #5b9cff);
+    border-color: transparent;
+    box-shadow: 0 14px 28px rgba(91, 156, 255, 0.2);
+}
+
+.btn-outline-light {
+    border-color: rgba(91, 156, 255, 0.24);
+    color: var(--text-main);
+}
+
+.btn-outline-light:hover {
+    color: #103254;
+    background: rgba(124, 185, 255, 0.12);
+}
+
+.stat-card {
+    border-radius: 22px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.88), rgba(248,251,255,0.82));
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    min-height: 140px;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+}
+
+.stat-hint {
+    color: var(--text-muted);
+}
+
+.section-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.helper-text {
+    color: var(--text-muted);
+}
+
+.text-info {
+    color: #3b78c8 !important;
+}
+
+.badge-soft {
+    background: rgba(124, 185, 255, 0.14);
+    color: #2e5c93;
+    border: 1px solid rgba(124, 185, 255, 0.2);
+}
+
+.audio-player {
+    width: 100%;
+    min-width: 220px;
+}
+
+.empty-state {
+    border: 1px dashed rgba(148, 163, 184, 0.22);
+    border-radius: 22px;
+    background: rgba(255,255,255,0.58);
+}
+
+.login-card {
+    max-width: 480px;
+    margin: 8vh auto;
+}
+
+.loading-wrap {
+    min-height: 240px;
+    display: grid;
+    place-items: center;
+}
+
+.sidebar-wrap {
+    border-radius: 24px;
+}
+
+.mobile-nav {
+    backdrop-filter: blur(16px);
+}
+
+.table-responsive {
+    border-radius: 18px;
+}
+
+.modal {
+    z-index: 2050;
+}
+
+.modal.show {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-dialog {
+    width: min(calc(100vw - 2rem), 920px);
+    margin: 1.75rem auto;
+}
+
+.modal-backdrop {
+    z-index: 2040;
+}
+
+@media (max-width: 991px) {
+    .sidebar {
+        position: static;
+    }
+
+    .login-card {
+        margin: 5vh auto;
+    }
+}
